@@ -22,10 +22,19 @@ public class FlagPole : MonoBehaviour
     private IEnumerator LevelCompleteSequence(Transform player)
     {
         player.GetComponent<PlayerMovement>().enabled = false;
+        GameManager.Instance.StopTimer();
+
+        AudioManager.Instance?.StopMusic();
+        AudioManager.Instance?.PlayFlagpole();
 
         yield return MoveTo(player, poleBottom.position);
         yield return MoveTo(player, player.position + Vector3.right);
         yield return MoveTo(player, player.position + Vector3.right + Vector3.down);
+
+        AudioManager.Instance?.PlayStageClear();
+
+        yield return DrainTimer();
+
         yield return MoveTo(player, castle.position);
 
         player.gameObject.SetActive(false);
@@ -33,6 +42,15 @@ public class FlagPole : MonoBehaviour
         yield return new WaitForSeconds(2f);
 
         GameManager.Instance.LoadLevel(nextWorld, nextStage);
+    }
+
+    private IEnumerator DrainTimer()
+    {
+        while (GameManager.Instance.timeRemaining > 0)
+        {
+            GameManager.Instance.DrainTime();
+            yield return new WaitForSeconds(0.01f);
+        }
     }
 
     private IEnumerator MoveTo(Transform subject, Vector3 position)

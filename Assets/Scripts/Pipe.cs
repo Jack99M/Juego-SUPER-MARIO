@@ -21,6 +21,7 @@ public class Pipe : MonoBehaviour
     private IEnumerator Enter(Transform player)
     {
         player.GetComponent<PlayerMovement>().enabled = false;
+        AudioManager.Instance?.PlayPipe();
 
         Vector3 enteredPosition = transform.position + enterDirection;
         Vector3 enteredScale = Vector3.one * 0.5f;
@@ -29,10 +30,17 @@ public class Pipe : MonoBehaviour
         yield return new WaitForSeconds(1f);
 
         var sideSrolling = Camera.main.GetComponent<SideScrolling>();
-        sideSrolling.SetUnderground(connection.position.y < sideSrolling.undergroundThreshold);
+        bool isUnderground = connection.position.y < sideSrolling.undergroundThreshold;
+        sideSrolling.SetUnderground(isUnderground);
+
+        if (isUnderground)
+            AudioManager.Instance?.PlayUndergroundMusic();
+        else
+            AudioManager.Instance?.PlayGroundMusic();
 
         if (exitDirection != Vector3.zero)
         {
+            AudioManager.Instance?.PlayPipe();
             player.position = connection.position - exitDirection;
             yield return Move(player, connection.position + exitDirection, Vector3.one);
         }

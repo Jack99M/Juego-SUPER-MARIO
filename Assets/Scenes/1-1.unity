@@ -1599,13 +1599,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d24247bafd8879348bffd46918d8a7a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  backgroundMusic: {fileID: 0}
-  jumpSFX: {fileID: 0}
-  stompSFX: {fileID: 0}
-  powerupSFX: {fileID: 0}
-  damageSFX: {fileID: 0}
-  deathSFX: {fileID: 0}
-  coinSFX: {fileID: 0}
+  groundMusic: {fileID: 8300000, guid: 4000a254946cd074fbf99e7e3c1e3e92, type: 3}
+  undergroundMusic: {fileID: 8300000, guid: 651831a219d299549802c3c36c4dd7a9, type: 3}
+  underwaterMusic: {fileID: 8300000, guid: cd418076c0708fa41ba5eb681af5a829, type: 3}
+  castleMusic: {fileID: 8300000, guid: 92bb4b36c19cd7344af69177b96b35b1, type: 3}
+  starmanMusic: {fileID: 8300000, guid: b1a82219fdb37c84188ef957abbf49f8, type: 3}
+  gameoverMusic: {fileID: 8300000, guid: fd796b92a3004ca4abd25e6eacd0168f, type: 3}
+  marioDeathMusic: {fileID: 8300000, guid: dc210c2f55e5d2946b4fd96e358be5de, type: 3}
+  stageClearMusic: {fileID: 8300000, guid: c2e24f626864ac24a97a355890eb5193, type: 3}
+  warningMusic: {fileID: 8300000, guid: 69a00c87aab89d44fb9ee0284f5a9dbe, type: 3}
+  worldClearMusic: {fileID: 8300000, guid: 61ea5d10d848fbf438c76321d138d1de, type: 3}
+  oneUpSFX: {fileID: 8300000, guid: 7757d492b2e4a5d4aafc0bd519451557, type: 3}
+  bowserFallsSFX: {fileID: 8300000, guid: f1f98446156d64f47bfb48a57387ce4f, type: 3}
+  bowserFireSFX: {fileID: 8300000, guid: 866678fd1fe2df14bae321b491c27ee1, type: 3}
+  breakBlockSFX: {fileID: 8300000, guid: 01a17d9413e17ef46ba3b22635088c10, type: 3}
+  bumpSFX: {fileID: 8300000, guid: 29559d2d7e2d5d64db5e0f87ed7a66ce, type: 3}
+  coinSFX: {fileID: 8300000, guid: 50f5994ad57fabb479102457941d0615, type: 3}
+  fireballSFX: {fileID: 8300000, guid: 8c0009d388402f94f9b5f4d92c005272, type: 3}
+  fireworksSFX: {fileID: 8300000, guid: f877b803ef99c6f48ad674e7e4249b9d, type: 3}
+  flagpoleSFX: {fileID: 8300000, guid: 12004cfee8d9d2c48ae4e91afb335a53, type: 3}
+  jumpSmallSFX: {fileID: 8300000, guid: 517531b95e846a84286aec7d392fef37, type: 3}
+  jumpSuperSFX: {fileID: 8300000, guid: 0fd5c0729aeaf8d4eb9fce960c33d573, type: 3}
+  kickSFX: {fileID: 8300000, guid: 0e803ca727124aa448d37eab894a8cbc, type: 3}
+  pauseSFX: {fileID: 8300000, guid: 541481ccd11fd004abdf4e6abead539b, type: 3}
+  pipeSFX: {fileID: 8300000, guid: d05df979912e1a84abb5c6c30ebff807, type: 3}
+  powerupAppearsSFX: {fileID: 8300000, guid: 9c07a924295bddb48a76aa07098d0c5e, type: 3}
+  powerupSFX: {fileID: 8300000, guid: 9c07a924295bddb48a76aa07098d0c5e, type: 3}
+  stompSFX: {fileID: 8300000, guid: b804f89b57616944f9b9835a6bdeb20b, type: 3}
+  vineSFX: {fileID: 8300000, guid: 843a9a4be742c104bbe8cc5ef2533566, type: 3}
+  swimSFX: {fileID: 8300000, guid: 27da1bf34d5c8994989a3f07881b929c, type: 3}
+  musicVolume: 1
+  sfxVolume: 1
 --- !u!4 &319069748
 Transform:
   m_ObjectHideFlags: 0
@@ -4602,7 +4626,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 254, y: 322}
+  m_AnchoredPosition: {x: 308, y: 141}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &868612806
@@ -4688,7 +4712,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: -0.0020141602, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -5280,7 +5304,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -33, y: 326}
+  m_AnchoredPosition: {x: 32, y: 141}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &980834374
@@ -5303,7 +5327,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Coins
+  m_text: COINS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8217,7 +8241,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -253, y: 327}
+  m_AnchoredPosition: {x: -248, y: 141}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1511011719

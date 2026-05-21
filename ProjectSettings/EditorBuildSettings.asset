@@ -11,4 +11,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/1-1.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Scenes/GameOver.unity
+    guid: b83fa295f9a14914e99dac371b95b012
+  - enabled: 1
+    path: Assets/Scenes/LivesDisplay.unity
+    guid: 624d15240fad971478d2a93869cd0009
   m_configObjects: {}

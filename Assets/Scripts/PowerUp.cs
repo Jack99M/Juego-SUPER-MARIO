@@ -29,6 +29,7 @@ public class PowerUp : MonoBehaviour
 
             case Type.ExtraLife:
                 GameManager.Instance.AddLife();
+                AudioManager.Instance?.PlayOneUp();
                 break;
 
             case Type.MagicMushroom:

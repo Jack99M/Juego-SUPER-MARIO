@@ -31,7 +31,13 @@ public class BlockHit : MonoBehaviour
 
         if (item != null) {
             Instantiate(item, transform.position, Quaternion.identity);
+            if (item.GetComponent<BlockCoin>() == null)
+                AudioManager.Instance?.PlayPowerupAppears();
+        } else {
+            AudioManager.Instance?.PlayBump();
         }
+
+        if (maxHits == 0) AudioManager.Instance?.PlayBump();
 
         StartCoroutine(Animate());
     }

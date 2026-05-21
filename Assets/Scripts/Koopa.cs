@@ -65,6 +65,7 @@ public class Koopa : MonoBehaviour
     private void PushShell(Vector2 direction)
     {
         pushed = true;
+        AudioManager.Instance?.PlayKick();
 
         GetComponent<Rigidbody2D>().isKinematic = false;
 

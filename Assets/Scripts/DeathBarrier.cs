@@ -8,6 +8,7 @@ public class DeathBarrier : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             other.gameObject.SetActive(false);
+            AudioManager.Instance?.PlayDeath();
             GameManager.Instance.ResetLevel(3f);
         }
         else

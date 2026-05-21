@@ -97,13 +97,13 @@ public class Player : MonoBehaviour
 
     public void Starpower()
     {
-        AudioManager.Instance?.PlayPowerup();
         StartCoroutine(StarpowerAnimation());
     }
 
     private IEnumerator StarpowerAnimation()
     {
         starpower = true;
+        AudioManager.Instance?.PlayStarman();
 
         float elapsed = 0f;
         float duration = 10f;
@@ -121,6 +121,7 @@ public class Player : MonoBehaviour
 
         activeRenderer.spriteRenderer.color = Color.white;
         starpower = false;
+        AudioManager.Instance?.RestorePreviousMusic();
     }
 
 }

@@ -44,6 +44,7 @@ public class MainMenu : MonoBehaviour
 
     private void StartGame()
     {
+        GameManager.Instance?.NewGame();
         SceneManager.LoadScene("1-1");
     }
 

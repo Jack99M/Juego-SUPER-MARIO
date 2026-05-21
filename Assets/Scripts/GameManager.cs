@@ -41,11 +41,23 @@ public class GameManager : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
+    private bool gameOver;
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         HUDManager.Instance?.UpdateTime(Mathf.CeilToInt(timeRemaining));
         HUDManager.Instance?.UpdateScore(score);
         HUDManager.Instance?.UpdateCoins(coins);
+
+        if (gameOver)
+        {
+            gameOver = false;
+            AudioManager.Instance?.PlayGameOver();
+        }
+        else
+        {
+            AudioManager.Instance?.PlayGroundMusic();
+        }
     }
 
     private void Start()
@@ -55,12 +67,19 @@ public class GameManager : MonoBehaviour
         NewGame();
     }
 
+    private bool warningPlayed;
+
     private void Update()
     {
         if (!timerRunning) return;
 
-        // Ticks a 2.5 unidades/segundo para sentirse como el Mario clásico
         timeRemaining -= Time.deltaTime * 2.5f;
+
+        if (timeRemaining <= 100f && !warningPlayed)
+        {
+            warningPlayed = true;
+            AudioManager.Instance?.PlayWarning();
+        }
 
         if (timeRemaining <= 0f)
         {
@@ -86,7 +105,8 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
-        NewGame();
+        gameOver = true;
+        SceneManager.LoadScene("GameOver");
     }
 
     public void LoadLevel(int world, int stage)
@@ -95,6 +115,7 @@ public class GameManager : MonoBehaviour
         this.stage = stage;
         timeRemaining = 400f;
         timerRunning = true;
+        warningPlayed = false;
 
         SceneManager.LoadScene($"{world}-{stage}");
     }
@@ -116,10 +137,19 @@ public class GameManager : MonoBehaviour
         lives--;
 
         if (lives > 0) {
-            LoadLevel(world, stage);
+            SceneManager.LoadScene("LivesDisplay");
         } else {
             GameOver();
         }
+    }
+
+    public void StopTimer() => timerRunning = false;
+
+    public void DrainTime()
+    {
+        timeRemaining = Mathf.Max(0, timeRemaining - 1);
+        AddScore(50);
+        HUDManager.Instance?.UpdateTime(Mathf.CeilToInt(timeRemaining));
     }
 
     public void AddCoin()
